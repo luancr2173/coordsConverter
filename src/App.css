@@ -1,0 +1,90 @@
+.App {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #1e1f26, #272936);
+  color: #fff;
+  font-family: "Roboto", Arial, sans-serif;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Cabeçalho */
+.header {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Container central */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rem;
+}
+
+/* Ícone giratório */
+.image .spin {
+  font-size: 250px;
+  color: white;
+  animation: spin 5s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Card com efeito glassmorphism */
+.inputs.glass {
+  background: rgba(44, 47, 56, 0.6);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 2rem 3rem;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Textos dentro do card */
+.inputs p {
+  margin: 0;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Inputs */
+.inputs input {
+  padding: 0.8rem;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+/* Botão estilizado */
+.inputs button {
+  padding: 0.8rem;
+  border-radius: 12px;
+  border: none;
+  background-color: #3b3f4a;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.inputs button:hover {
+  background-color: #505661;
+}
