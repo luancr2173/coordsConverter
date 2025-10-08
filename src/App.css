@@ -13,7 +13,7 @@
 /* Cabeçalho */
 .header {
   text-align: center;
-  font-size: 2.5rem;
+  font-size: 1.5rem;
   font-weight: bold;
   margin-bottom: 2rem;
   text-transform: uppercase;
@@ -25,7 +25,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6rem;
+  gap: 4rem;
+  flex-wrap: wrap; /* responsividade suave */
+}
+
+/* Área do mapa */
+.map {
+  width: 60vw;
+  height: 70vh;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  background-color: #1e1f26;
 }
 
 /* Ícone giratório */
@@ -52,6 +63,8 @@
   flex-direction: column;
   gap: 1.5rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  min-width: 320px;
+  max-width: 400px;
 }
 
 /* Textos dentro do card */
@@ -71,6 +84,11 @@
   font-size: 1rem;
   background: rgba(255, 255, 255, 0.05);
   color: #fff;
+  transition: 0.3s;
+}
+
+.inputs input:focus {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* Botão estilizado */
@@ -83,8 +101,13 @@
   font-weight: bold;
   cursor: pointer;
   transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .inputs button:hover {
   background-color: #505661;
+  transform: scale(1.02);
 }
