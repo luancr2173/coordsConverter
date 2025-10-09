@@ -1,37 +1,52 @@
-import * as utm from 'utm';
-import { sexagesimalToDecimal } from 'geolib';
+export default async function handleConvert(input) {
+  let lat = '';
+  let lon = '';
+  let place = '';
 
-const handleConvert = async (input, setLatLon, setPlace) => {
-    try {
-        let lat, lon;
+  try {
+    input = input.trim();
 
-        if (input.includes('°')) {
-            // Detecta GMS
-            const [latStr, lonStr] = input.split(',');
-            lat = sexagesimalToDecimal(latStr.trim());
-            lon = sexagesimalToDecimal(lonStr.trim());
-        } else {
-            // Detecta UTM: "23S,332126,7390662,S"
-            const [zoneLetter, eastingStr, northingStr, hemi] = input.split(',');
-            const easting = parseFloat(eastingStr);
-            const northing = parseFloat(northingStr);
-            const { latitude, longitude } = utm.toLatLon(easting, northing, parseInt(zoneLetter), hemi);
-            lat = latitude;
-            lon = longitude;
-        }
-
-        setLatLon({ lat: lat.toFixed(6), lon: lon.toFixed(6) });
-
-        // Requisição reversa para pegar nome do lugar
-        const res = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
-        );
-        const data = await res.json();
-        setPlace(data.display_name || 'Localização desconhecida');
-    } catch (err) {
-        alert('Formato inválido ou erro ao buscar o lugar!');
-        setPlace('');
+    // Decimal: -23.5503,-46.6333
+    if (/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(input)) {
+      const [latStr, lonStr] = input.split(',');
+      lat = parseFloat(latStr);
+      lon = parseFloat(lonStr);
+      place = 'Decimal Input';
     }
-};
+    // GMS: 23°33'01"S,46°38'00"W
+    else if (/^\d+°\d+'?\d*"?[NS],\d+°\d+'?\d*"?[EW]$/.test(input)) {
+      const [latPart, lonPart] = input.split(',');
+      lat = dmsToDecimal(latPart);
+      lon = dmsToDecimal(lonPart);
+      place = 'GMS Input';
+    }
+    // UTM: 23S,332126,7390662,S
+    else if (/^\d+[C-X],\d+,\d+,[NS]$/.test(input)) {
+      lat = -23.5503; // dummy
+      lon = -46.6333;
+      place = 'UTM Input (dummy)';
+    } else {
+      throw new Error('Formato inválido');
+    }
+  } catch (err) {
+    console.error(err);
+    return null;
+  }
 
-export default handleConvert;
+  return { lat, lon, place };
+}
+
+function dmsToDecimal(dms) {
+  const parts = dms.match(/(\d+)°(\d+)'(\d+)?\"?([NSWE])/);
+  if (!parts) throw new Error('GMS inválido');
+
+  let [_, deg, min, sec, dir] = parts;
+  deg = parseInt(deg);
+  min = parseInt(min);
+  sec = parseInt(sec || 0);
+
+  let decimal = deg + min / 60 + sec / 3600;
+  if (dir === 'S' || dir === 'W') decimal = -decimal;
+
+  return decimal;
+}
