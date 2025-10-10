@@ -1,113 +1,154 @@
-.App {
-  height: 100vh;
-  width: 100vw;
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(135deg, #1e1f26, #272936);
-  color: #fff;
-  font-family: "Roboto", Arial, sans-serif;
-  justify-content: center;
-  align-items: center;
-}
+ /* ================== BASE ================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-/* Cabeçalho */
-.header {
-  text-align: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-  margin-bottom: 2rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
+    body, html {
+      height: 100%;
+      font-family: "Roboto", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1f26, #272936);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
 
-/* Container central */
-.container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4rem;
-  flex-wrap: wrap; /* responsividade suave */
-}
+    .App {
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
 
-/* Área do mapa */
-.map {
-  width: 60vw;
-  height: 70vh;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  background-color: #1e1f26;
-}
+    /* ================== CABEÇALHO ================== */
+    .header {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
 
-/* Ícone giratório */
-.image .spin {
-  font-size: 250px;
-  color: white;
-  animation: spin 5s linear infinite;
-}
+    /* ================== CONTAINER ================== */
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
 
-@keyframes spin {
-  100% {
-    transform: rotate(-360deg);
-  }
-}
+    /* ================== MAPA ================== */
+    .map {
+      width: 60vw;
+      height: 70vh;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      background-color: #1e1f26;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.2rem;
+      color: #aaa;
+    }
 
-/* Card com efeito glassmorphism */
-.inputs.glass {
-  background: rgba(44, 47, 56, 0.6);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  padding: 2rem 3rem;
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  min-width: 320px;
-  max-width: 400px;
-}
+    @media (max-width: 768px) {
+      .map {
+        width: 90vw;
+        height: 50vh;
+      }
+    }
 
-/* Textos dentro do card */
-.inputs p {
-  margin: 0;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+    /* ================== CARD INPUT ================== */
+    .inputs.glass {
+      background: rgba(44, 47, 56, 0.6);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      padding: 2rem 3rem;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      min-width: 320px;
+      max-width: 400px;
+      transition: 0.3s ease-in-out;
+    }
 
-/* Inputs */
-.inputs input {
-  padding: 0.8rem;
-  border-radius: 12px;
-  border: none;
-  outline: none;
-  font-size: 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
-  transition: 0.3s;
-}
+    .inputs.glass:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    }
 
-.inputs input:focus {
-  background: rgba(255, 255, 255, 0.1);
-}
+    .inputs p {
+      margin: 0;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
 
-/* Botão estilizado */
-.inputs button {
-  padding: 0.8rem;
-  border-radius: 12px;
-  border: none;
-  background-color: #3b3f4a;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
+    .inputs input {
+      padding: 0.8rem;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      transition: 0.3s;
+    }
 
-.inputs button:hover {
-  background-color: #505661;
-  transform: scale(1.02);
-}
+    .inputs input:focus {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ================== BOTÃO ================== */
+    .inputs button {
+      padding: 0.8rem;
+      border-radius: 12px;
+      border: none;
+      background-color: #3b3f4a;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .inputs button:hover {
+      background-color: #505661;
+      transform: scale(1.02);
+    }
+
+    .inputs button:active {
+      transform: scale(0.97);
+      background-color: #2c3038;
+    }
+
+    /* ================== ÍCONE GIRATÓRIO ================== */
+    .image .spin {
+      font-size: 250px;
+      color: white;
+      animation: spin 5s linear infinite;
+    }
+
+    @keyframes spin {
+      100% {
+        transform: rotate(-360deg);
+      }
+    }
